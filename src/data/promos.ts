@@ -1,6 +1,4 @@
-import panDeMuertoImg from "../assets/promos/pan-de-muerto.png";
 import { estaVigente } from "../utils/fecha";
-import { temporadaPanDeMuerto } from "./temporadas";
 
 export interface Promo {
   id: string;
@@ -26,26 +24,7 @@ export interface Promo {
  * arriba y agrega un objeto a esta lista. Para quitarla, bórrala o deja que
  * venza sola con la fecha "hasta".
  */
-export const promos: Promo[] = [
-  {
-    id: "pan-de-muerto",
-    etiqueta: "Venta especial",
-    titulo: "Pan de Muerto",
-    descripcion:
-      "Relleno de fresa, uva, durazno, plátano o frutos rojos con crema, chantilly, 1 topping y 1 jarabe.",
-    puntos: [
-      "Mini $25 · Tradicional $50",
-      "Frappé + Pan desde $75",
-      "Chocolate caliente + Pan desde $70",
-      "Extra de Queso Philadelphia +$10",
-    ],
-    imagen: panDeMuertoImg,
-    boton: "Pedir Pan de Muerto",
-    categoriaId: "pan-de-muerto",
-    desde: temporadaPanDeMuerto.desde,
-    hasta: temporadaPanDeMuerto.hasta,
-  },
-];
+export const promos: Promo[] = [];
 
 export const promosVigentes = () =>
   promos.filter((promo) => estaVigente(promo.desde, promo.hasta));
