@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { crearPedido } from "../../services/pedidosService";
 import type { CartItem } from "../../types/cart";
 import { formatPrice } from "../../utils/formatPrice";
+import { Tarjeta, inputBase } from "./ui";
 
 interface Linea {
   id: string;
@@ -87,106 +88,114 @@ export function PedidoManual() {
   };
 
   return (
-    <div className="space-y-4">
-      <p className="text-sm text-slate-600">
-        Para cosas que no están en el menú. Se guarda en el historial y suma al
-        total del día.
-      </p>
-
-      <form
-        onSubmit={agregar}
-        className="grid gap-2 rounded-3xl border border-pink-100 bg-white p-4 sm:grid-cols-[1fr_120px_auto]"
-      >
-        <input
-          value={titulo}
-          onChange={(e) => setTitulo(e.target.value)}
-          placeholder="¿Qué vendiste? (ej. Manzana sola)"
-          className="rounded-2xl border border-pink-200 p-3 font-bold outline-none focus:border-pink-400"
-        />
-        <input
-          value={precio}
-          onChange={(e) => setPrecio(e.target.value)}
-          type="number"
-          inputMode="decimal"
-          min="0"
-          step="0.5"
-          placeholder="Precio $"
-          className="rounded-2xl border border-pink-200 p-3 font-bold outline-none focus:border-pink-400"
-        />
-        <button
-          type="submit"
-          disabled={!puedeAgregar}
-          className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-900 px-4 py-3 font-black text-white disabled:bg-slate-300"
+    <div className="space-y-5">
+      <Tarjeta className="p-4">
+        <form
+          onSubmit={agregar}
+          className="grid gap-3 sm:grid-cols-[1fr_140px_auto]"
         >
-          <Plus size={16} /> Agregar
-        </button>
-      </form>
+          <input
+            value={titulo}
+            onChange={(e) => setTitulo(e.target.value)}
+            placeholder="¿Qué vendiste? (ej. Manzana sola)"
+            className={inputBase}
+          />
+          <input
+            value={precio}
+            onChange={(e) => setPrecio(e.target.value)}
+            type="number"
+            inputMode="decimal"
+            min="0"
+            step="0.5"
+            placeholder="Precio $"
+            className={inputBase}
+          />
+          <button
+            type="submit"
+            disabled={!puedeAgregar}
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-5 py-3 text-base font-black text-white disabled:bg-slate-300"
+          >
+            <Plus size={18} /> Agregar
+          </button>
+        </form>
+      </Tarjeta>
 
       {lineas.length > 0 && (
-        <div className="space-y-2">
-          {lineas.map((l) => (
-            <div
-              key={l.id}
-              className="flex items-center gap-3 rounded-2xl border border-pink-100 bg-white p-3"
-            >
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-black">{l.titulo}</p>
-                <p className="text-xs font-bold text-slate-500">
-                  {formatPrice(l.precio)} c/u
-                </p>
-              </div>
-              <div className="flex items-center gap-1 rounded-xl bg-slate-50 p-1">
-                <button
-                  type="button"
-                  onClick={() => cambiarCantidad(l.id, -1)}
-                  aria-label="Menos"
-                  className="grid h-8 w-8 place-items-center rounded-lg bg-white shadow-sm"
-                >
-                  <Minus size={14} />
-                </button>
-                <span className="min-w-7 text-center font-black">{l.cantidad}</span>
-                <button
-                  type="button"
-                  onClick={() => cambiarCantidad(l.id, 1)}
-                  aria-label="Más"
-                  className="grid h-8 w-8 place-items-center rounded-lg bg-white shadow-sm"
-                >
-                  <Plus size={14} />
-                </button>
-              </div>
-              <p className="w-16 text-right font-black text-pink-600">
-                {formatPrice(l.precio * l.cantidad)}
-              </p>
-              <button
-                type="button"
-                onClick={() => setLineas((a) => a.filter((x) => x.id !== l.id))}
-                aria-label="Quitar"
-                className="grid h-9 w-9 place-items-center rounded-xl bg-red-50 text-red-500"
+        <div className="space-y-3">
+          <ul className="space-y-2">
+            {lineas.map((l) => (
+              <li
+                key={l.id}
+                className="flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm"
               >
-                <Trash2 size={15} />
-              </button>
-            </div>
-          ))}
+                <div className="min-w-0 flex-1 basis-40">
+                  <p className="truncate text-base font-black">{l.titulo}</p>
+                  <p className="text-sm font-bold text-slate-500">
+                    {formatPrice(l.precio)} c/u
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-1 rounded-xl bg-slate-100 p-1">
+                  <button
+                    type="button"
+                    onClick={() => cambiarCantidad(l.id, -1)}
+                    aria-label="Menos"
+                    className="grid h-9 w-9 place-items-center rounded-lg bg-white shadow-sm"
+                  >
+                    <Minus size={15} />
+                  </button>
+                  <span className="min-w-8 text-center text-base font-black">
+                    {l.cantidad}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => cambiarCantidad(l.id, 1)}
+                    aria-label="Más"
+                    className="grid h-9 w-9 place-items-center rounded-lg bg-white shadow-sm"
+                  >
+                    <Plus size={15} />
+                  </button>
+                </div>
+
+                <p className="w-20 text-right text-base font-black text-pink-700">
+                  {formatPrice(l.precio * l.cantidad)}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setLineas((a) => a.filter((x) => x.id !== l.id))}
+                  aria-label="Quitar"
+                  className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-500 hover:bg-red-100"
+                >
+                  <Trash2 size={16} />
+                </button>
+              </li>
+            ))}
+          </ul>
 
           <input
             value={cliente}
             onChange={(e) => setCliente(e.target.value)}
             placeholder="Nombre del cliente (opcional)"
-            className="w-full rounded-2xl border border-pink-200 bg-white p-3 font-bold outline-none focus:border-pink-400"
+            className={inputBase}
           />
 
-          <div className="flex items-center justify-between rounded-2xl bg-slate-950 p-4 text-white">
-            <span className="text-lg">Total</span>
-            <strong className="text-2xl">{formatPrice(total)}</strong>
+          <div className="flex items-center justify-between rounded-2xl bg-slate-900 px-5 py-4 text-white">
+            <span className="text-lg font-bold">Total</span>
+            <strong className="text-3xl">{formatPrice(total)}</strong>
           </div>
 
-          {error && <p className="text-sm font-bold text-red-600">{error}</p>}
+          {error && (
+            <p className="rounded-xl bg-red-50 p-3 text-sm font-bold text-red-600">
+              {error}
+            </p>
+          )}
 
           <button
             type="button"
             onClick={guardar}
             disabled={guardando}
-            className="w-full rounded-2xl bg-emerald-500 p-4 text-lg font-black text-white disabled:bg-slate-300"
+            className="w-full rounded-xl bg-emerald-500 p-4 text-lg font-black text-white shadow-lg shadow-emerald-200 hover:bg-emerald-600 disabled:bg-slate-300 disabled:shadow-none"
           >
             {guardando ? "Guardando..." : "Guardar pedido"}
           </button>

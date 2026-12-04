@@ -492,6 +492,34 @@ const menuCodigo: MenuProduct[] = [
   ),
 
   simple(
+    "papas-curly",
+    "snacks-calientes",
+    "Papas Curly",
+    "Papas en espiral, crujientes y sazonadas. Preparadas al momento.",
+    50,
+    {
+      groups: [
+        group("extras", "Extras opcionales", extrasSnacks, 0, extrasSnacks.length, false),
+      ],
+    },
+  ),
+
+  simple(
+    "bowl-loco",
+    "snacks-calientes",
+    "Bowl Loco",
+    "Papas curly, papas gajo y tenders con la salsa que tú elijas.",
+    115,
+    {
+      popular: true,
+      groups: [
+        group("salsa", "Elige tu salsa", salsas, 1, 1, true),
+        group("extras", "Extras opcionales", extrasSnacks, 0, extrasSnacks.length, false),
+      ],
+    },
+  ),
+
+  simple(
     "combo-individual",
     "snacks-calientes",
     "Combo Individual",
@@ -1029,8 +1057,8 @@ const menuCodigo: MenuProduct[] = [
 /* Opciones automáticas según la descripción del producto              */
 /* ------------------------------------------------------------------ */
 
-const PRODUCTOS_DE_PAPAS = ["papas-francesa", "papas-gajo", "salchipapas", "papas-locas"];
-const COMBOS_CON_PAPAS = ["combo-individual", "combo-familiar", "combo-kids", "combo-amigos", "charolon"];
+const PRODUCTOS_DE_PAPAS = ["papas-francesa", "papas-gajo", "papas-curly", "salchipapas", "papas-locas"];
+const COMBOS_CON_PAPAS = ["combo-individual", "combo-familiar", "combo-kids", "combo-amigos", "charolon", "bowl-loco"];
 
 const grupoGomitas = group("gomitas", "Elige tus gomitas", gomitas, 1, 2, true);
 const grupoCacahuates = group("cacahuates", "¿Cómo quieres los cacahuates?", cacahuates, 1, 1, true);

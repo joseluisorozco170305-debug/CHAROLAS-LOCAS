@@ -48,6 +48,7 @@ const productEmoji = (product: MenuProduct, fallback: string) => {
   if (id.includes("agua") || name.includes("agua fresca")) return "🧃";
   if (id.includes("coca") || id.includes("sidral") || id.includes("squirt") || id.includes("sangria") || id.includes("penafiel") || id.includes("manzanita") || id.includes("mirinda") || id.includes("refresco")) return "🥤";
 
+  if (id.includes("bowl") || name.includes("bowl")) return "🥣";
   if (id.includes("hamburguesa") || name.includes("hamburguesa")) return "🍔";
   if (id.includes("papas") || name.includes("papas")) return "🍟";
   if (id.includes("alitas") || name.includes("alitas")) return "🍗";

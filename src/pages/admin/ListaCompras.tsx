@@ -1,4 +1,4 @@
-import { Check, Plus, Share2, Trash2 } from "lucide-react";
+import { Check, Plus, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { PedidoSkeleton } from "../../components/Skeletons";
 import {
@@ -10,7 +10,7 @@ import {
   suscribirseACompras,
   type ArticuloCompra,
 } from "../../services/comprasService";
-import { whatsappCompartirUrl } from "../../utils/whatsapp";
+import { BotonesCompartir, Tarjeta, Vacio, inputBase } from "./ui";
 
 /**
  * Lista de lo que hace falta comprar para el local. Solo la ve el equipo
@@ -107,44 +107,102 @@ export function ListaCompras() {
     ),
   ].join("\n");
 
-  return (
-    <div className="space-y-4">
-      <form
-        onSubmit={agregar}
-        className="grid gap-2 rounded-3xl border border-pink-100 bg-white p-4 sm:grid-cols-[1fr_140px_auto]"
+  const fila = (a: ArticuloCompra) => (
+    <li
+      key={a.id}
+      className={`flex items-center gap-3 rounded-2xl border p-3 ${
+        a.comprado
+          ? "border-slate-200 bg-slate-100/70"
+          : "border-slate-200 bg-white shadow-sm"
+      }`}
+    >
+      <button
+        type="button"
+        onClick={() => alternar(a)}
+        aria-pressed={a.comprado}
+        aria-label={`${a.comprado ? "Desmarcar" : "Marcar como comprado"}: ${a.producto}`}
+        className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 transition ${
+          a.comprado
+            ? "border-emerald-500 bg-emerald-500 text-white"
+            : "border-slate-300 bg-white text-transparent hover:border-pink-500"
+        }`}
       >
-        <label className="sr-only" htmlFor="compra-producto">
-          Producto
-        </label>
-        <input
-          id="compra-producto"
-          value={producto}
-          onChange={(e) => setProducto(e.target.value)}
-          placeholder="¿Qué falta? (ej. Fresas)"
-          autoComplete="off"
-          className="rounded-2xl border border-pink-200 p-3 font-bold outline-none focus:border-pink-400"
-        />
-        <label className="sr-only" htmlFor="compra-cantidad">
-          Cantidad
-        </label>
-        <input
-          id="compra-cantidad"
-          value={cantidad}
-          onChange={(e) => setCantidad(e.target.value)}
-          placeholder="Cantidad (opcional)"
-          autoComplete="off"
-          className="rounded-2xl border border-pink-200 p-3 font-bold outline-none focus:border-pink-400"
-        />
-        <button
-          type="submit"
-          disabled={guardando || !producto.trim()}
-          className="flex items-center justify-center gap-1.5 rounded-2xl bg-slate-900 px-4 py-3 font-black text-white disabled:bg-slate-300"
-        >
-          <Plus size={16} aria-hidden /> Agregar
-        </button>
-      </form>
+        <Check size={20} aria-hidden />
+      </button>
 
-      {error && <p className="font-bold text-red-600">{error}</p>}
+      <div className="min-w-0 flex-1">
+        <p
+          className={`text-base font-black leading-snug ${
+            a.comprado ? "text-slate-400 line-through" : ""
+          }`}
+        >
+          {a.producto}
+        </p>
+        <p className="flex flex-wrap gap-x-2 text-sm">
+          {a.cantidad && (
+            <span className="font-black text-pink-600">{a.cantidad}</span>
+          )}
+          {a.agregado_por && (
+            <span className="truncate text-slate-400">
+              {a.agregado_por.split("@")[0]}
+            </span>
+          )}
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => quitar(a)}
+        aria-label={`Quitar ${a.producto}`}
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-red-50 text-red-500 hover:bg-red-100"
+      >
+        <Trash2 size={16} aria-hidden />
+      </button>
+    </li>
+  );
+
+  return (
+    <div className="space-y-5">
+      <Tarjeta className="p-4">
+        <form
+          onSubmit={agregar}
+          className="grid gap-3 sm:grid-cols-[1fr_170px_auto]"
+        >
+          <label className="sr-only" htmlFor="compra-producto">
+            Producto
+          </label>
+          <input
+            id="compra-producto"
+            value={producto}
+            onChange={(e) => setProducto(e.target.value)}
+            placeholder="¿Qué falta? (ej. Fresas)"
+            autoComplete="off"
+            className={inputBase}
+          />
+          <label className="sr-only" htmlFor="compra-cantidad">
+            Cantidad
+          </label>
+          <input
+            id="compra-cantidad"
+            value={cantidad}
+            onChange={(e) => setCantidad(e.target.value)}
+            placeholder="Cantidad (opcional)"
+            autoComplete="off"
+            className={inputBase}
+          />
+          <button
+            type="submit"
+            disabled={guardando || !producto.trim()}
+            className="flex items-center justify-center gap-1.5 rounded-xl bg-slate-900 px-5 py-3 text-base font-black text-white disabled:bg-slate-300"
+          >
+            <Plus size={18} aria-hidden /> Agregar
+          </button>
+        </form>
+      </Tarjeta>
+
+      {error && (
+        <p className="rounded-xl bg-red-50 p-4 font-bold text-red-600">{error}</p>
+      )}
 
       {cargando ? (
         <div role="status" aria-label="Cargando lista" className="space-y-3">
@@ -154,92 +212,44 @@ export function ListaCompras() {
         </div>
       ) : (
         <>
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-sm font-bold text-slate-600">
-              {pendientes.length} pendiente{pendientes.length === 1 ? "" : "s"}
-            </p>
-            {pendientes.length > 0 && (
-              <a
-                href={whatsappCompartirUrl(textoWhatsApp)}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-black text-emerald-700"
-              >
-                <Share2 size={15} aria-hidden /> Mandar por WhatsApp
-              </a>
-            )}
-          </div>
-
           {!articulos.length && !error && (
-            <p className="rounded-2xl border border-dashed border-pink-200 p-6 text-center text-slate-500">
-              No falta nada por ahora 🎉
-            </p>
+            <Vacio emoji="🎉">No falta nada por ahora.</Vacio>
           )}
 
-          <ul className="space-y-2">
-            {[...pendientes, ...comprados].map((a) => (
-              <li
-                key={a.id}
-                className={`flex items-center gap-3 rounded-2xl border p-3 ${
-                  a.comprado
-                    ? "border-slate-100 bg-slate-50"
-                    : "border-pink-100 bg-white"
-                }`}
-              >
-                <button
-                  type="button"
-                  onClick={() => alternar(a)}
-                  aria-pressed={a.comprado}
-                  aria-label={`${a.comprado ? "Desmarcar" : "Marcar como comprado"}: ${a.producto}`}
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border-2 transition ${
-                    a.comprado
-                      ? "border-emerald-500 bg-emerald-500 text-white"
-                      : "border-pink-200 bg-white text-transparent hover:border-pink-400"
-                  }`}
-                >
-                  <Check size={18} aria-hidden />
-                </button>
-
-                <div className="min-w-0 flex-1">
-                  <p
-                    className={`truncate font-black ${
-                      a.comprado ? "text-slate-400 line-through" : ""
-                    }`}
-                  >
-                    {a.producto}
-                    {a.cantidad && (
-                      <span className="ml-2 text-sm font-bold text-pink-600">
-                        {a.cantidad}
-                      </span>
-                    )}
-                  </p>
-                  {a.agregado_por && (
-                    <p className="truncate text-xs text-slate-400">
-                      {a.agregado_por.split("@")[0]}
-                    </p>
-                  )}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => quitar(a)}
-                  aria-label={`Quitar ${a.producto}`}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-red-50 text-red-500"
-                >
-                  <Trash2 size={15} aria-hidden />
-                </button>
-              </li>
-            ))}
-          </ul>
+          {pendientes.length > 0 && (
+            <section className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h3 className="text-lg font-black">
+                  Por comprar{" "}
+                  <span className="rounded-full bg-pink-100 px-2.5 py-0.5 text-sm text-pink-700">
+                    {pendientes.length}
+                  </span>
+                </h3>
+                <BotonesCompartir
+                  texto={textoWhatsApp}
+                  titulo="Lista de compras · Charolas Locas"
+                />
+              </div>
+              <ul className="space-y-2">{pendientes.map(fila)}</ul>
+            </section>
+          )}
 
           {comprados.length > 0 && (
-            <button
-              type="button"
-              onClick={limpiarComprados}
-              className="text-sm font-bold text-slate-500 underline"
-            >
-              Borrar los comprados ({comprados.length})
-            </button>
+            <section className="space-y-3">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-lg font-black text-slate-500">
+                  Ya comprado ({comprados.length})
+                </h3>
+                <button
+                  type="button"
+                  onClick={limpiarComprados}
+                  className="rounded-xl bg-slate-200 px-3.5 py-2 text-sm font-black text-slate-700 hover:bg-slate-300"
+                >
+                  Borrar comprados
+                </button>
+              </div>
+              <ul className="space-y-2">{comprados.map(fila)}</ul>
+            </section>
           )}
         </>
       )}

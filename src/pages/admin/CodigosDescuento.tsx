@@ -6,12 +6,26 @@ import {
   eliminarCodigo,
   listarCodigos,
 } from "../../services/codigosService";
+import { SITIO_URL } from "../../shell/sitio";
 import type { AplicaSobre, CodigoDescuento } from "../../types/codigo";
+import { BotonesCompartir, Chip, Tarjeta, Vacio, inputBase } from "./ui";
 
 const etiquetaSobre: Record<AplicaSobre, string> = {
   producto: "Solo productos (sin extras)",
   total: "Todo el pedido (con extras)",
 };
+
+const textoCodigo = (item: CodigoDescuento) =>
+  [
+    "🎟️ *Código de descuento · Charolas Locas*",
+    "",
+    `Usa *${item.codigo}* y llévate ${item.porcentaje}% de descuento ${
+      item.aplica_sobre === "total"
+        ? "en todo tu pedido"
+        : "en tus productos (los extras se cobran normal)"
+    } 🍓`,
+    ...(SITIO_URL ? ["", `👉 ${SITIO_URL}`] : []),
+  ].join("\n");
 
 export function CodigosDescuento() {
   const [codigos, setCodigos] = useState<CodigoDescuento[]>([]);
@@ -91,134 +105,154 @@ export function CodigosDescuento() {
   };
 
   return (
-    <div>
-      <form
-        onSubmit={handleCrear}
-        className="rounded-3xl border border-pink-100 bg-white p-5"
-      >
-        <h2 className="text-lg font-black">Nuevo código de descuento</h2>
+    <div className="space-y-6">
+      <Tarjeta className="p-5">
+        <form onSubmit={handleCrear}>
+          <h3 className="text-lg font-black">Nuevo código</h3>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <label className="block">
-            <span className="text-sm font-bold text-slate-600">
-              Nombre del código
-            </span>
-            <input
-              type="text"
-              value={codigo}
-              onChange={(event) => setCodigo(event.target.value.toUpperCase())}
-              placeholder="Ej. AMIGOS10"
-              autoComplete="off"
-              className="mt-1 w-full rounded-2xl border border-pink-200 p-3 font-bold uppercase outline-none focus:border-pink-400"
-            />
-          </label>
-
-          <label className="block">
-            <span className="text-sm font-bold text-slate-600">
-              Porcentaje de descuento
-            </span>
-            <div className="relative mt-1">
-              <input
-                type="number"
-                min={1}
-                max={100}
-                value={porcentaje}
-                onChange={(event) => setPorcentaje(event.target.value)}
-                className="w-full rounded-2xl border border-pink-200 p-3 pr-10 font-bold outline-none focus:border-pink-400"
-              />
-              <span className="absolute right-4 top-1/2 -translate-y-1/2 font-black text-slate-400">
-                %
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <label className="block">
+              <span className="text-sm font-bold text-slate-600">
+                Nombre del código
               </span>
-            </div>
-          </label>
-        </div>
+              <input
+                type="text"
+                value={codigo}
+                onChange={(event) => setCodigo(event.target.value.toUpperCase())}
+                placeholder="Ej. AMIGOS10"
+                autoComplete="off"
+                className={`${inputBase} mt-1 uppercase tracking-wide`}
+              />
+            </label>
 
-        <fieldset className="mt-4">
-          <legend className="text-sm font-bold text-slate-600">
-            ¿Sobre qué se aplica?
-          </legend>
-
-          <div className="mt-2 grid gap-3 sm:grid-cols-2">
-            {(Object.keys(etiquetaSobre) as AplicaSobre[]).map((tipo) => (
-              <button
-                key={tipo}
-                type="button"
-                onClick={() => setAplicaSobre(tipo)}
-                className={`rounded-2xl border-2 p-3 text-left text-sm font-black transition ${
-                  aplicaSobre === tipo
-                    ? "border-pink-500 bg-pink-50 text-pink-700"
-                    : "border-slate-200 text-slate-600"
-                }`}
-              >
-                {etiquetaSobre[tipo]}
-              </button>
-            ))}
+            <label className="block">
+              <span className="text-sm font-bold text-slate-600">
+                Porcentaje de descuento
+              </span>
+              <div className="relative mt-1">
+                <input
+                  type="number"
+                  min={1}
+                  max={100}
+                  value={porcentaje}
+                  onChange={(event) => setPorcentaje(event.target.value)}
+                  className={`${inputBase} pr-10`}
+                />
+                <span className="absolute right-4 top-1/2 -translate-y-1/2 font-black text-slate-400">
+                  %
+                </span>
+              </div>
+            </label>
           </div>
-        </fieldset>
 
-        {error && (
-          <p className="mt-4 rounded-2xl bg-red-50 p-3 text-sm font-bold text-red-600">
-            {error}
-          </p>
+          <fieldset className="mt-4">
+            <legend className="text-sm font-bold text-slate-600">
+              ¿Sobre qué se aplica?
+            </legend>
+
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              {(Object.keys(etiquetaSobre) as AplicaSobre[]).map((tipo) => (
+                <button
+                  key={tipo}
+                  type="button"
+                  onClick={() => setAplicaSobre(tipo)}
+                  aria-pressed={aplicaSobre === tipo}
+                  className={`rounded-xl border-2 p-3.5 text-left text-sm font-black transition ${
+                    aplicaSobre === tipo
+                      ? "border-pink-500 bg-pink-50 text-pink-700"
+                      : "border-slate-200 text-slate-600 hover:border-slate-300"
+                  }`}
+                >
+                  {etiquetaSobre[tipo]}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          {error && (
+            <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm font-bold text-red-600">
+              {error}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={guardando}
+            className="mt-5 w-full rounded-xl bg-pink-600 p-3.5 text-base font-black text-white hover:bg-pink-700 disabled:bg-pink-300"
+          >
+            {guardando ? "Guardando..." : "Crear código"}
+          </button>
+        </form>
+      </Tarjeta>
+
+      <section className="space-y-3">
+        <h3 className="text-lg font-black">
+          Códigos creados{" "}
+          <span className="text-slate-400">({codigos.length})</span>
+        </h3>
+
+        {cargando && <p className="font-bold text-slate-500">Cargando...</p>}
+
+        {!cargando && !codigos.length && (
+          <Vacio emoji="🎟️">Todavía no hay códigos.</Vacio>
         )}
 
-        <button
-          type="submit"
-          disabled={guardando}
-          className="mt-5 w-full rounded-2xl bg-pink-600 p-3 font-black text-white disabled:bg-pink-300"
-        >
-          {guardando ? "Guardando..." : "Crear código"}
-        </button>
-      </form>
-
-      <h2 className="mt-8 text-lg font-black">Códigos creados</h2>
-
-      {cargando && <p className="mt-3 text-slate-500">Cargando...</p>}
-
-      {!cargando && !codigos.length && (
-        <p className="mt-3 text-slate-500">Todavía no hay códigos.</p>
-      )}
-
-      <div className="mt-3 space-y-3">
         {codigos.map((item) => (
-          <div
+          <Tarjeta
             key={item.id}
-            className={`flex items-center justify-between gap-3 rounded-2xl border bg-white p-4 ${
-              item.activo ? "border-pink-100" : "border-slate-200 opacity-60"
-            }`}
+            className={`p-4 ${item.activo ? "" : "bg-slate-50 opacity-70"}`}
           >
-            <div className="min-w-0">
-              <p className="font-black tracking-wide">{item.codigo}</p>
-              <p className="text-sm text-slate-600">
-                {item.porcentaje}% · {etiquetaSobre[item.aplica_sobre]}
-              </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="font-mono text-xl font-black tracking-wider">
+                  {item.codigo}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <Chip tono="rosa">{item.porcentaje}% OFF</Chip>
+                  <span className="text-sm font-medium text-slate-500">
+                    {etiquetaSobre[item.aplica_sobre]}
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex shrink-0 items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleActivo(item)}
+                  aria-pressed={item.activo}
+                  className={`rounded-xl px-4 py-2.5 text-sm font-black ${
+                    item.activo
+                      ? "bg-emerald-500 text-white"
+                      : "bg-slate-200 text-slate-600"
+                  }`}
+                >
+                  {item.activo ? "Activo" : "Apagado"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleEliminar(item)}
+                  aria-label={`Eliminar ${item.codigo}`}
+                  className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-500 hover:bg-red-100"
+                >
+                  <Trash2 size={17} />
+                </button>
+              </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-2">
-              <button
-                type="button"
-                onClick={() => handleActivo(item)}
-                className={`rounded-xl px-3 py-2 text-sm font-black ${
-                  item.activo
-                    ? "bg-emerald-500 text-white"
-                    : "bg-slate-200 text-slate-600"
-                }`}
-              >
-                {item.activo ? "Activo" : "Apagado"}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleEliminar(item)}
-                aria-label={`Eliminar ${item.codigo}`}
-                className="grid h-10 w-10 place-items-center rounded-xl bg-red-50 text-red-500"
-              >
-                <Trash2 size={17} />
-              </button>
-            </div>
-          </div>
+            {item.activo && (
+              <div className="mt-3 flex items-center gap-2 border-t border-slate-100 pt-3">
+                <span className="text-sm font-bold text-slate-500">Compartir:</span>
+                <BotonesCompartir
+                  texto={textoCodigo(item)}
+                  titulo={`Código ${item.codigo}`}
+                  compacto
+                />
+              </div>
+            )}
+          </Tarjeta>
         ))}
-      </div>
+      </section>
     </div>
   );
 }

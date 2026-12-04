@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 760" role="img" aria-label="Bowl Loco con papas curly, papas gajo y tenders">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5fa2"/>
+      <stop offset=".55" stop-color="#ff7a59"/>
+      <stop offset="1" stop-color="#ffb02e"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6e8"/>
+      <stop offset="1" stop-color="#ffd9b0"/>
+    </linearGradient>
+    <linearGradient id="tender" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6b64a"/>
+      <stop offset="1" stop-color="#d9791c"/>
+    </linearGradient>
+    <linearGradient id="gajo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd35c"/>
+      <stop offset="1" stop-color="#e9a21f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".42" r=".55">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="680" height="760" fill="url(#bg)"/>
+  <circle cx="340" cy="360" r="300" fill="url(#glow)"/>
+
+  <!-- puntos decorativos -->
+  <g fill="#fff" opacity=".35">
+    <circle cx="70" cy="90" r="9"/><circle cx="130" cy="150" r="5"/><circle cx="600" cy="70" r="7"/>
+    <circle cx="560" cy="150" r="11"/><circle cx="48" cy="420" r="6"/><circle cx="636" cy="400" r="8"/>
+    <circle cx="90" cy="640" r="10"/><circle cx="610" cy="650" r="6"/>
+  </g>
+
+  <!-- destellos -->
+  <g fill="#fff">
+    <path d="M110 250 l9 -26 l9 26 l26 9 l-26 9 l-9 26 l-9 -26 l-26 -9z"/>
+    <path d="M572 270 l7 -20 l7 20 l20 7 l-20 7 l-7 20 l-7 -20 l-20 -7z" opacity=".9"/>
+    <path d="M520 80 l5 -14 l5 14 l14 5 l-14 5 l-5 14 l-5 -14 l-14 -5z" opacity=".8"/>
+  </g>
+
+  <!-- vapor -->
+  <g fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".55">
+    <path d="M270 190 c-24 -24 24 -44 0 -70"/>
+    <path d="M345 170 c-24 -24 24 -44 0 -70"/>
+    <path d="M420 190 c-24 -24 24 -44 0 -70"/>
+  </g>
+
+  <!-- sombra -->
+  <ellipse cx="340" cy="668" rx="215" ry="28" fill="#7a1747" opacity=".28"/>
+
+  <!-- tenders atrás -->
+  <g>
+    <rect x="148" y="300" width="150" height="62" rx="31" transform="rotate(-28 223 331)" fill="url(#tender)"/>
+    <rect x="148" y="300" width="150" height="62" rx="31" transform="rotate(-28 223 331)" fill="none" stroke="#b9620f" stroke-width="3" opacity=".5"/>
+    <rect x="384" y="296" width="150" height="62" rx="31" transform="rotate(26 459 327)" fill="url(#tender)"/>
+    <rect x="384" y="296" width="150" height="62" rx="31" transform="rotate(26 459 327)" fill="none" stroke="#b9620f" stroke-width="3" opacity=".5"/>
+    <g fill="#fff3c9" opacity=".7">
+      <circle cx="200" cy="318" r="4"/><circle cx="238" cy="300" r="3"/><circle cx="262" cy="338" r="4"/>
+      <circle cx="446" cy="318" r="4"/><circle cx="486" cy="330" r="3"/><circle cx="508" cy="352" r="4"/>
+    </g>
+  </g>
+
+  <!-- papas curly (espirales) -->
+  <g fill="none" stroke-linecap="round" stroke-width="22">
+    <path d="M250 420 c-34 -40 40 -62 6 -104 c-26 -32 36 -52 22 -86" stroke="#f2b233"/>
+    <path d="M250 420 c-34 -40 40 -62 6 -104 c-26 -32 36 -52 22 -86" stroke="#ffd45e" stroke-width="10" opacity=".8"/>
+    <path d="M330 410 c-34 -40 40 -62 6 -104 c-26 -32 36 -52 22 -86" stroke="#f2b233"/>
+    <path d="M330 410 c-34 -40 40 -62 6 -104 c-26 -32 36 -52 22 -86" stroke="#ffd45e" stroke-width="10" opacity=".8"/>
+    <path d="M410 420 c-34 -40 40 -62 6 -104 c-26 -32 36 -52 22 -86" stroke="#f2b233"/>
+    <path d="M410 420 c-34 -40 40 -62 6 -104 c-26 -32 36 -52 22 -86" stroke="#ffd45e" stroke-width="10" opacity=".8"/>
+    <path d="M200 430 c-30 -34 34 -54 4 -90" stroke="#e9a21f" stroke-width="20"/>
+    <path d="M470 430 c-30 -34 34 -54 4 -90" stroke="#e9a21f" stroke-width="20"/>
+  </g>
+
+  <!-- papas gajo -->
+  <g>
+    <path d="M168 440 q-12 -40 24 -62 q36 -14 62 18 q8 36 -22 58z" fill="url(#gajo)" stroke="#b9780f" stroke-width="3"/>
+    <path d="M420 446 q-8 -44 30 -64 q38 -10 58 24 q4 36 -28 54z" fill="url(#gajo)" stroke="#b9780f" stroke-width="3"/>
+    <path d="M296 450 q-6 -44 34 -58 q40 -6 56 30 q0 34 -34 46z" fill="url(#gajo)" stroke="#b9780f" stroke-width="3"/>
+    <g fill="#8a4a0a" opacity=".55">
+      <circle cx="206" cy="410" r="3"/><circle cx="232" cy="424" r="3"/>
+      <circle cx="446" cy="414" r="3"/><circle cx="470" cy="428" r="3"/>
+      <circle cx="332" cy="420" r="3"/><circle cx="354" cy="436" r="3"/>
+    </g>
+  </g>
+
+  <!-- salsa -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M190 400 q70 46 140 -4 t160 8" stroke="#d6182f" stroke-width="22"/>
+    <path d="M190 400 q70 46 140 -4 t160 8" stroke="#ff5a6b" stroke-width="7" opacity=".8"/>
+  </g>
+  <path d="M498 410 q10 26 0 36 q-14 -8 0 -36z" fill="#d6182f"/>
+
+  <!-- bowl -->
+  <path d="M120 450 h440 q-6 150 -86 216 q-52 40 -134 40 t-134 -40 q-80 -66 -86 -216z" fill="url(#bowl)"/>
+  <path d="M120 450 h440" stroke="#ff9a62" stroke-width="16" stroke-linecap="round"/>
+  <path d="M148 520 q192 44 384 0" fill="none" stroke="#ff5fa2" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+  <path d="M168 575 q172 38 344 0" fill="none" stroke="#ff9a62" stroke-width="12" stroke-linecap="round" opacity=".5"/>
+  <path d="M150 470 q4 90 52 148" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+
+  <!-- carita loca -->
+  <g>
+    <circle cx="340" cy="590" r="46" fill="#fff"/>
+    <circle cx="340" cy="590" r="46" fill="none" stroke="#ff5fa2" stroke-width="6"/>
+    <circle cx="322" cy="578" r="9" fill="#43142b"/><circle cx="358" cy="578" r="12" fill="#43142b"/>
+    <circle cx="325" cy="575" r="3" fill="#fff"/><circle cx="362" cy="574" r="4" fill="#fff"/>
+    <path d="M316 604 q24 32 48 0z" fill="#43142b"/>
+    <path d="M328 612 q12 10 24 0" fill="#ff5a6b"/>
+  </g>
+</svg>
