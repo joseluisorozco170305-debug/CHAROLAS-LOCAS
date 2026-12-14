@@ -22,7 +22,6 @@ export function ListaCompras() {
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [producto, setProducto] = useState("");
-  const [cantidad, setCantidad] = useState("");
   const [guardando, setGuardando] = useState(false);
 
   const recargar = useCallback(
@@ -52,9 +51,8 @@ export function ListaCompras() {
     if (!nombre) return;
     setGuardando(true);
     try {
-      await agregarCompra(nombre, cantidad.trim());
+      await agregarCompra(nombre, "");
       setProducto("");
-      setCantidad("");
       await recargar();
     } catch {
       window.alert("No se pudo agregar. Revisa tu conexión.");
@@ -166,7 +164,7 @@ export function ListaCompras() {
       <Tarjeta className="p-4">
         <form
           onSubmit={agregar}
-          className="grid gap-3 sm:grid-cols-[1fr_170px_auto]"
+          className="grid gap-3 sm:grid-cols-[1fr_auto]"
         >
           <label className="sr-only" htmlFor="compra-producto">
             Producto
@@ -176,17 +174,6 @@ export function ListaCompras() {
             value={producto}
             onChange={(e) => setProducto(e.target.value)}
             placeholder="¿Qué falta? (ej. Fresas)"
-            autoComplete="off"
-            className={inputBase}
-          />
-          <label className="sr-only" htmlFor="compra-cantidad">
-            Cantidad
-          </label>
-          <input
-            id="compra-cantidad"
-            value={cantidad}
-            onChange={(e) => setCantidad(e.target.value)}
-            placeholder="Cantidad (opcional)"
             autoComplete="off"
             className={inputBase}
           />

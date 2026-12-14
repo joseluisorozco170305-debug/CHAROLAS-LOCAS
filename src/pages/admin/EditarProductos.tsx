@@ -1,7 +1,7 @@
 import { Check, ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { categorias } from "../../data/categorias";
-import { useMenuConPrecios } from "../../hooks/useMenuConPrecios";
+import { useMenuConPreciosEstado } from "../../hooks/useMenuConPrecios";
 import { guardarDescripcion, guardarPrecio } from "../../services/productosService";
 import type { MenuProduct } from "../../types/product";
 import { formatPrice } from "../../utils/formatPrice";
@@ -18,7 +18,25 @@ const resumenPrecio = (product: MenuProduct, precios: Record<string, string>) =>
     : formatPrice(minimo);
 };
 
-function FilaProducto({ product }: { product: MenuProduct }) {
+type Cambios = { descripcion: string; precios: Record<string, string> };
+
+const conCambios = (p: MenuProduct, c?: Cambios): MenuProduct =>
+  !c
+    ? p
+    : {
+        ...p,
+        description: c.descripcion,
+        sizes: p.sizes?.map((s) => ({ ...s, price: Number(c.precios[s.id] || s.price) })),
+        basePrice: p.sizes ? p.basePrice : Number(c.precios[""] || p.basePrice),
+      };
+
+function FilaProducto({
+  product,
+  onGuardado,
+}: {
+  product: MenuProduct;
+  onGuardado: (cambios: Cambios) => void;
+}) {
   const [abierto, setAbierto] = useState(false);
   const [descripcion, setDescripcion] = useState(product.description);
   const [precios, setPrecios] = useState<Record<string, string>>(() =>
@@ -46,12 +64,13 @@ function FilaProducto({ product }: { product: MenuProduct }) {
       for (const tamanoId of tamanos) {
         const valor = Number(precios[tamanoId]);
 
-        if (!Number.isNaN(valor) && valor >= 0) {
+        if (precios[tamanoId] !== "" && valor >= 0) {
           await guardarPrecio(product.id, tamanoId, valor);
         }
       }
 
       setVigentes(precios);
+      onGuardado({ descripcion: descripcion.trim(), precios });
       setGuardado(true);
       setTimeout(() => setGuardado(false), 2000);
     } catch {
@@ -171,7 +190,8 @@ function FilaProducto({ product }: { product: MenuProduct }) {
 }
 
 export function EditarProductos() {
-  const menu = useMenuConPrecios();
+  const { menu, cargando } = useMenuConPreciosEstado();
+  const [guardados, setGuardados] = useState<Record<string, Cambios>>({});
   const [categoria, setCategoria] = useState("todos");
   const [busqueda, setBusqueda] = useState("");
 
@@ -193,6 +213,10 @@ export function EditarProductos() {
         ? "bg-slate-900 text-white"
         : "bg-white text-slate-600 ring-1 ring-slate-200 hover:ring-slate-300"
     }`;
+
+  if (cargando) {
+    return <p className="p-8 text-center font-bold text-slate-500">Cargando precios...</p>;
+  }
 
   return (
     <div className="space-y-4">
@@ -237,7 +261,12 @@ export function EditarProductos() {
 
       <div className="space-y-3">
         {productosFiltrados.map((product) => (
-          <FilaProducto key={product.id} product={product} />
+          <FilaProducto
+            // Si llegan precios de la base después, la fila se vuelve a armar
+            key={`${product.id}-${JSON.stringify([product.sizes, product.basePrice, product.description])}`}
+            product={conCambios(product, guardados[product.id])}
+            onGuardado={(c) => setGuardados((g) => ({ ...g, [product.id]: c }))}
+          />
         ))}
 
         {!productosFiltrados.length && (

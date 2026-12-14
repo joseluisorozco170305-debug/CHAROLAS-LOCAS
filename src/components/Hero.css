@@ -1,0 +1,17 @@
+.hero { position: relative; overflow: hidden; background: linear-gradient(165deg, #ffe0ee, #fff6f9 55%, #ffead5); }
+.crema { position: absolute; inset: 0 0 auto; height: 18px; background: #f472b6; display: flex; justify-content: space-around; align-items: flex-start; }
+.crema span { width: clamp(14px, 3vw, 30px); background: #f472b6; border-radius: 0 0 99px 99px; transform-origin: top; animation: escurre 1.4s 2s cubic-bezier(.3,1.4,.5,1) both; }
+.fruta { position: absolute; pointer-events: none; animation: flota 5s ease-in-out infinite; }
+.titulo { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: .98; color: #43142b; }
+.ruleta { display: block; height: 1.15em; overflow: hidden; color: #db2777; }
+.ruleta > span { display: block; animation: gira 9s cubic-bezier(.7,0,.2,1) infinite; }
+.ruleta b { display: block; height: 1.15em; line-height: 1.15em; white-space: nowrap; }
+.boton { box-shadow: 0 8px 0 #9d174d; transition: transform .15s, box-shadow .15s; }
+.boton:active { transform: translateY(6px); box-shadow: 0 2px 0 #9d174d; }
+.charola video { border-radius: 48% 48% 3rem 3rem / 32% 32% 3rem 3rem; border: 10px solid #fff; box-shadow: 0 0 0 8px #f9a8d4, 0 30px 60px #db277755; }
+.sello { position: absolute; bottom: 1.5rem; left: -.5rem; rotate: -6deg; background: #fff; color: #db2777; font-weight: 900; padding: .7rem 1.1rem; border-radius: 99px; box-shadow: 0 10px 25px #db277740; }
+@keyframes escurre { from { transform: scaleY(0); } }
+@keyframes flota { 50% { translate: 0 -18px; rotate: 12deg; } }
+@keyframes gira { 0%,18% { transform: translateY(0); } 25%,43% { transform: translateY(-1.15em); } 50%,68% { transform: translateY(-2.3em); } 75%,93% { transform: translateY(-3.45em); } 100% { transform: translateY(-4.6em); } }
+@media (max-width: 640px) { .fruta { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .hero * { animation: none !important; } }
